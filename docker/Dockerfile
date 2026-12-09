@@ -1,5 +1,5 @@
 # build stage
-FROM golang:alpine3.18 AS build-env
+FROM golang:1.27-alpine3.24 AS build-env
 
 ARG version="0.0.0"
 ARG prerelease=""
@@ -20,7 +20,7 @@ RUN go build -o /app/api.out -ldflags="-X main.Version=$version -X main.VersionP
 RUN /app/api.out -version
 
 # final stage
-FROM alpine
+FROM alpine:3.25
 
 WORKDIR /app
 COPY --from=build-env /app/api.out /app/api
